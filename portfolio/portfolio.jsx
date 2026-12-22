@@ -219,11 +219,33 @@ function Header({ theme, toggleTheme }) {
   );
 }
 
-function GitHubOverview({ repositories, status }) {
+function SpotlightSurface({ as: Element = 'article', className, children, ...props }) {
+  function trackPointer(event) {
+    if (
+      event.pointerType === 'touch' ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    )
+      return;
+    const surface = event.currentTarget;
+    const bounds = surface.getBoundingClientRect();
+    surface.style.setProperty('--spot-x', `${event.clientX - bounds.left}px`);
+    surface.style.setProperty('--spot-y', `${event.clientY - bounds.top}px`);
+  }
+  return (
+    <Element {...props} className={`${className} spotlight-surface`} onPointerMove={trackPointer}>
+      {children}
+    </Element>
+  );
+}
+
+function GitHubOverview({ repositories, status, activeLanguage, onLanguageSelect }) {
   const stats = languageStats(repositories);
   const total = repositories.length;
+  const [highlightedLanguage, setHighlightedLanguage] = useState('');
+  const focusedLanguage =
+    highlightedLanguage || (stats.some(([name]) => name === activeLanguage) ? activeLanguage : '');
   return (
-    <aside className="github-overview" aria-label="GitHub profile overview">
+    <SpotlightSurface as="aside" className="github-overview" aria-label="GitHub profile overview">
       <div className="overview-top">
         <span className="mono">GITHUB / PROFILE</span>
         <span className="connection" data-state={status}>
@@ -254,6 +276,7 @@ function GitHubOverview({ repositories, status }) {
           <span
             key={language}
             title={`${language}: ${count} repositories`}
+            data-dimmed={Boolean(focusedLanguage && focusedLanguage !== language)}
             style={{
               flexGrow: count,
               background: languageColors[language] || languageColors.Other,
@@ -264,23 +287,35 @@ function GitHubOverview({ repositories, status }) {
       <ul className="language-legend">
         {stats.map(([language, count]) => (
           <li key={language}>
-            <span
-              className="language-dot"
-              style={{ background: languageColors[language] || languageColors.Other }}
-            />
-            <span>{language}</span>
-            <strong>{count}</strong>
+            <a
+              className="language-filter-link"
+              href="#github"
+              data-selected={activeLanguage === language}
+              aria-label={`View ${count} ${language} repositories`}
+              onPointerEnter={() => setHighlightedLanguage(language)}
+              onPointerLeave={() => setHighlightedLanguage('')}
+              onFocus={() => setHighlightedLanguage(language)}
+              onBlur={() => setHighlightedLanguage('')}
+              onClick={() => onLanguageSelect(language)}
+            >
+              <span
+                className="language-dot"
+                style={{ background: languageColors[language] || languageColors.Other }}
+              />
+              <span>{language}</span>
+              <strong>{count}</strong>
+            </a>
           </li>
         ))}
       </ul>
-      <a className="overview-link" href="#github">
+      <a className="overview-link" href="#github" onClick={() => onLanguageSelect('')}>
         Explore repositories <span aria-hidden="true">→</span>
       </a>
-    </aside>
+    </SpotlightSurface>
   );
 }
 
-function Hero({ repositories, status }) {
+function Hero({ repositories, status, activeLanguage, onLanguageSelect }) {
   return (
     <section className="hero" aria-labelledby="name">
       <div className="hero-copy">
@@ -309,7 +344,12 @@ function Hero({ repositories, status }) {
           </a>
         </div>
       </div>
-      <GitHubOverview repositories={repositories} status={status} />
+      <GitHubOverview
+        repositories={repositories}
+        status={status}
+        activeLanguage={activeLanguage}
+        onLanguageSelect={onLanguageSelect}
+      />
     </section>
   );
 }
@@ -340,7 +380,7 @@ function Projects() {
       />
       <div className="project-grid">
         {projects.map((project) => (
-          <article className="project-card" key={project.id} id={project.id}>
+          <SpotlightSurface className="project-card" key={project.id} id={project.id}>
             <div className="project-heading">
               <span className="mono project-category">{project.category}</span>
               <a
@@ -358,7 +398,7 @@ function Projects() {
                 <li key={tech}>{tech}</li>
               ))}
             </ul>
-          </article>
+          </SpotlightSurface>
         ))}
       </div>
       <p className="lab-note">
@@ -371,7 +411,8 @@ function Projects() {
   );
 }
 
-function Skills() {
+function Skills({ repositories, onLanguageSelect }) {
+  const languages = new Set(repositories.map((repo) => repo.language));
   return (
     <section className="section" id="skill-explorer" aria-labelledby="skills-title">
       <SectionHeader id="skills-title" title="Technical skills" />
@@ -380,9 +421,23 @@ function Skills() {
           <div className="skill-group" key={group.name}>
             <h3>{group.name}</h3>
             <ul className="skill-list">
-              {group.skills.map((skill) => (
-                <li key={skill}>{skill}</li>
-              ))}
+              {group.skills.map((skill) => {
+                const language = skill === 'Docker' ? 'Dockerfile' : skill;
+                return languages.has(language) ? (
+                  <li className="skill-link" key={skill}>
+                    <a
+                      href="#github"
+                      onClick={() => onLanguageSelect(language)}
+                      aria-label={`Browse ${skill} projects on GitHub`}
+                    >
+                      {skill}
+                      <Arrow />
+                    </a>
+                  </li>
+                ) : (
+                  <li key={skill}>{skill}</li>
+                );
+              })}
             </ul>
           </div>
         ))}
@@ -391,10 +446,8 @@ function Skills() {
   );
 }
 
-function RepositoryIndex({ repositories, status }) {
-  const [query, setQuery] = useState('');
-  const [language, setLanguage] = useState('');
-  const [expanded, setExpanded] = useState(false);
+function RepositoryIndex({ repositories, status, filter, setFilter }) {
+  const { query, language, expanded } = filter;
   const searchRef = useRef(null);
   const deferredQuery = useDeferredValue(query);
   const languages = languageStats(repositories)
@@ -448,8 +501,7 @@ function RepositoryIndex({ repositories, status }) {
             type="search"
             value={query}
             onChange={(event) => {
-              setQuery(event.target.value);
-              setExpanded(false);
+              setFilter((current) => ({ ...current, query: event.target.value, expanded: false }));
             }}
             placeholder="Search repositories"
           />
@@ -460,8 +512,11 @@ function RepositoryIndex({ repositories, status }) {
           <select
             value={selected}
             onChange={(event) => {
-              setLanguage(event.target.value);
-              setExpanded(false);
+              setFilter((current) => ({
+                ...current,
+                language: event.target.value,
+                expanded: false,
+              }));
             }}
           >
             <option value="">All languages</option>
@@ -472,9 +527,20 @@ function RepositoryIndex({ repositories, status }) {
         </label>
       </div>
       <div className="repo-meta">
-        <span role="status">
-          {filtered.length} of {repositories.length} repositories
-        </span>
+        <div className="repo-results-meta">
+          <span role="status">
+            {filtered.length} of {repositories.length} repositories
+          </span>
+          {(query || selected) && (
+            <button
+              className="clear-filters"
+              type="button"
+              onClick={() => setFilter({ query: '', language: '', expanded: false })}
+            >
+              Clear <span aria-hidden="true">×</span>
+            </button>
+          )}
+        </div>
         <span className="connection" data-state={status}>
           <i />
           {status === 'live' ? 'Live from GitHub' : 'Saved public index'}
@@ -482,7 +548,7 @@ function RepositoryIndex({ repositories, status }) {
       </div>
       <div className="repository-grid" aria-busy={query !== deferredQuery}>
         {visible.map((repo) => (
-          <article className="repository-card" key={repo.name}>
+          <SpotlightSurface className="repository-card" key={repo.name}>
             <a className="repo-name" href={repo.html_url}>
               {repo.name}
               <Arrow />
@@ -497,7 +563,7 @@ function RepositoryIndex({ repositories, status }) {
               />
               {repo.language || 'Other'}
             </span>
-          </article>
+          </SpotlightSurface>
         ))}
         {!visible.length && (
           <p className="empty-state">
@@ -506,7 +572,11 @@ function RepositoryIndex({ repositories, status }) {
         )}
       </div>
       {filtered.length > 6 && (
-        <button className="show-more" type="button" onClick={() => setExpanded(!expanded)}>
+        <button
+          className="show-more"
+          type="button"
+          onClick={() => setFilter((current) => ({ ...current, expanded: !current.expanded }))}
+        >
           {expanded ? 'Show fewer repositories' : `View all ${filtered.length} repositories`}{' '}
           <span aria-hidden="true">{expanded ? '↑' : '↓'}</span>
         </button>
@@ -556,6 +626,10 @@ export function Portfolio() {
   useSectionMotion();
   const { repositories, status } = useRepositories();
   const { theme, toggle } = useTheme();
+  const [filter, setFilter] = useState({ query: '', language: '', expanded: false });
+  function selectLanguage(language) {
+    setFilter({ query: '', language, expanded: false });
+  }
   return (
     <div className="portfolio" data-theme={theme}>
       <a className="skip-link" href="#main">
@@ -563,10 +637,20 @@ export function Portfolio() {
       </a>
       <Header theme={theme} toggleTheme={toggle} />
       <main className="shell" id="main">
-        <Hero repositories={repositories} status={status} />
+        <Hero
+          repositories={repositories}
+          status={status}
+          activeLanguage={filter.language}
+          onLanguageSelect={selectLanguage}
+        />
         <Projects />
-        <Skills />
-        <RepositoryIndex repositories={repositories} status={status} />
+        <Skills repositories={repositories} onLanguageSelect={selectLanguage} />
+        <RepositoryIndex
+          repositories={repositories}
+          status={status}
+          filter={filter}
+          setFilter={setFilter}
+        />
         <Contact />
       </main>
       <footer className="shell footer">
