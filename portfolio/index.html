@@ -257,6 +257,7 @@
 
           <nav class="portfolio-shortcuts" aria-label="Start here">
             <a class="portfolio-shortcuts__work" href="#hirepath-work">View my HirePath work</a>
+            <a href="#skill-explorer">Explore my skills</a>
             <a href="#ink-eclipse-title">Enter the manga</a>
           </nav>
 
@@ -1050,6 +1051,37 @@
           </article>
         </div>
       </div>
+
+    <section id="skill-explorer" class="manga-page skill-explorer" aria-labelledby="skill-explorer-title">
+      <header class="skill-explorer__header">
+        <div>
+          <p class="skill-explorer__eyebrow">The arsenal / source code</p>
+          <h2 id="skill-explorer-title">Skills in action<span>.</span></h2>
+          <p>Explore the systems I have built, the problems I have solved, and the code behind each skill.</p>
+        </div>
+        <a class="skill-explorer__profile" href="https://github.com/aminekell">@aminekell <span aria-hidden="true">↗</span></a>
+      </header>
+      <div class="skill-evidence">
+        <article><span class="skill-evidence__label">Systems</span><h3>C &amp; Linux</h3><p>Unix processes, signal handling, file descriptors and memory.</p><a href="https://github.com/aminekell/42-minishell">Minishell ↗</a><a href="https://github.com/aminekell/42-minitalk">Minitalk ↗</a></article>
+        <article><span class="skill-evidence__label">Networking</span><h3>C++ &amp; sockets</h3><p>Nonblocking I/O, message routing and object-oriented design.</p><a href="https://github.com/aminekell/42-ft-irc">IRC server ↗</a><a href="https://github.com/aminekell/42-cpp09">C++ algorithms ↗</a></article>
+        <article><span class="skill-evidence__label">Backend</span><h3>Java &amp; APIs</h3><p>Java practice and a growing focus on Spring Boot and service architecture.</p><a href="https://github.com/aminekell/Java_Days">Java Days ↗</a><a href="#hirepath-work">HirePath contribution ↗</a></article>
+        <article><span class="skill-evidence__label">Infrastructure</span><h3>Docker &amp; NGINX</h3><p>HTTPS, container orchestration, networking and durable storage.</p><a href="https://github.com/aminekell/Inception">Inception ↗</a><a href="https://github.com/aminekell/42-netpractice">NetPractice ↗</a></article>
+        <article><span class="skill-evidence__label">Web</span><h3>Web development</h3><p>React, TypeScript, JavaScript and integration with backend services.</p><a href="#hirepath-work">HirePath contribution ↗</a><a href="https://github.com/aminekell/aminekell">Portfolio source ↗</a></article>
+        <article><span class="skill-evidence__label">Algorithms</span><h3>Graphics &amp; concurrency</h3><p>Raycasting, geometric calculations, mutex synchronization and resource ownership.</p><a href="https://github.com/aminekell/42-cub3d">cub3D ↗</a><a href="https://github.com/aminekell/42-philosophers">Philosophers ↗</a></article>
+      </div>
+      <div class="repo-terminal">
+        <header class="repo-terminal__header"><div><span class="repo-terminal__prompt" aria-hidden="true">$</span> <h3>Public repositories</h3></div><p id="repo-status" role="status">Browse the saved repository index.</p></header>
+        <div class="repo-terminal__controls" hidden>
+          <label>Search projects<input type="search" id="repo-search" placeholder="e.g. shell, sockets, Java"></label>
+          <label>Primary language<select id="repo-language"><option value="">All languages</option></select></label>
+        </div>
+        <p id="repo-count" class="repo-terminal__count" aria-live="polite"></p>
+        <ul id="repo-results" class="repo-terminal__results">
+          <li><a href="https://github.com/aminekell?tab=repositories">Browse all public repositories on GitHub ↗</a></li>
+        </ul>
+        <a class="repo-terminal__more" href="https://github.com/aminekell?tab=repositories">Full GitHub profile ↗</a>
+      </div>
+    </section>
     </section>
 
     <!-- 6. CHAPTER 03 — THE BATTLES -->
@@ -2022,5 +2054,6 @@
 
   <!-- Main JavaScript -->
   <script src="main.js" defer></script>
+  <script src="github-explorer.js" type="module"></script>
 </body>
 </html>
