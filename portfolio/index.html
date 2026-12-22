@@ -3,124 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light">
-  <meta name="theme-color" content="#faf9f6">
+  <meta name="theme-color" content="#101714">
   <meta name="description" content="Amine Kella — software engineering student focused on backend development and systems programming in Morocco.">
   <meta property="og:title" content="Amine Kella — Software Engineering">
   <meta property="og:description" content="Selected projects in backend development, systems programming and infrastructure.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://aminekell.github.io/aminekell/">
   <title>Amine Kella — Software Engineering</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231c382b'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-weight='bold' font-size='36' text-anchor='middle' fill='%23fff'%3EAK%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="minimal.css">
-  <script type="module" src="github-explorer.js"></script>
-  <script type="module" src="request-trace.js"></script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23101714'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-weight='bold' font-size='32' text-anchor='middle' fill='%23b8ed83'%3EAK%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="portfolio.css">
+  <script type="module" src="portfolio-app.js"></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header container" id="top">
-    <a class="wordmark" href="#top">ak<span>.</span></a>
-    <nav aria-label="Main navigation">
-      <a href="#projects">Projects</a>
-      <a href="#skill-explorer">Skills</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </header>
-  <main id="main" class="container">
-    <section class="intro" aria-labelledby="name">
-      <div class="intro-copy">
-      <p class="location"><span aria-hidden="true"></span> Morocco · 1337 Khouribga</p>
-      <h1 id="name">Amine Kella<span>.</span></h1>
-      <p class="intro-role">Software engineering student.</p>
-      <p class="intro-description">I'm interested in backend development and how software works under the hood. I build with Java, C and C++, from web services to Linux systems.</p>
-      <div class="intro-links">
-        <a class="primary-link" href="#projects">Explore my work <span aria-hidden="true">↓</span></a>
-        <a class="text-link" href="https://github.com/aminekell">GitHub <span aria-hidden="true">↗</span></a>
-        <a class="text-link" href="https://www.linkedin.com/in/amine-kella-99914b280/">LinkedIn <span aria-hidden="true">↗</span></a>
-      </div>
-      </div>
-
-      <figure class="request-trace" aria-labelledby="trace-title">
-        <figcaption class="trace-header">
-          <div><span class="trace-file">request.trace</span><h2 id="trace-title">Follow a request</h2></div>
-          <span class="trace-mark" aria-hidden="true">&lt;/&gt;</span>
-        </figcaption>
-        <p class="trace-command"><span>GET</span> /api/projects</p>
-        <ol class="trace-path" aria-label="Example request path">
-          <li><button class="trace-node" type="button" data-step="client" aria-pressed="true"><span class="node-icon" aria-hidden="true">[ ]</span><strong>Client</strong><small>React</small></button></li>
-          <li><button class="trace-node" type="button" data-step="gateway" aria-pressed="false"><span class="node-icon" aria-hidden="true">↔</span><strong>Gateway</strong><small>NGINX</small></button></li>
-          <li><button class="trace-node" type="button" data-step="service" aria-pressed="false"><span class="node-icon" aria-hidden="true">{ }</span><strong>Service</strong><small>Java / API</small></button></li>
-          <li><button class="trace-node" type="button" data-step="data" aria-pressed="false"><span class="node-icon" aria-hidden="true">≡</span><strong>Database</strong><small>SQL</small></button></li>
-        </ol>
-        <div class="trace-output" aria-live="polite" aria-atomic="true">
-          <p id="trace-description">A browser sends an HTTP request to fetch the projects.</p>
-          <a id="trace-source" href="#hirepath-work">Related project · HirePath →</a>
-        </div>
-        <p class="trace-hint">Illustrative architecture · select a node</p>
-      </figure>
-    </section>
-
-    <section class="section" id="projects" aria-labelledby="projects-title">
-      <div class="section-heading">
-        <h2 id="projects-title">Selected work</h2>
-        <a href="https://github.com/aminekell?tab=repositories" class="quiet-link">All on GitHub ↗</a>
-      </div>
-      <div class="projects">
-        <article class="project" id="hirepath-work">
-          <div class="project-title"><h3>HirePath</h3><p class="project-stack">React · NestJS · Spring Boot</p></div>
-          <div class="project-description"><p>Team recruitment platform. I worked on company onboarding, profile management, backend validation, image uploads and dashboard integrations.</p><a href="lab.html#project-records">Project details ↗</a></div>
-        </article>
-        <article class="project">
-          <div class="project-title"><h3>Minishell</h3><p class="project-stack">C · Linux · POSIX</p></div>
-          <div class="project-description"><p>A Unix shell with command parsing, pipelines, redirections, environment expansion and built-in commands.</p><a href="https://github.com/aminekell/42-minishell">Source code ↗</a></div>
-        </article>
-        <article class="project">
-          <div class="project-title"><h3>Inception</h3><p class="project-stack">Docker · NGINX · MariaDB</p></div>
-          <div class="project-description"><p>A containerized web infrastructure with HTTPS, service networking and persistent storage.</p><a href="https://github.com/aminekell/Inception">Source code ↗</a></div>
-        </article>
-        <article class="project">
-          <div class="project-title"><h3>IRC server</h3><p class="project-stack">C++ · TCP · Sockets</p></div>
-          <div class="project-description"><p>A nonblocking IRC server handling clients, channels and message routing.</p><a href="https://github.com/aminekell/42-ft-irc">Source code ↗</a></div>
-        </article>
-      </div>
-      <p class="lab-link">Curious how these systems work? <a href="lab.html#laboratory">Explore my interactive experiments ↗</a></p>
-    </section>
-
-    <section class="section" id="skill-explorer" aria-labelledby="skills-title">
-      <div class="section-heading"><h2 id="skills-title">Skills</h2></div>
-      <dl class="skills">
-        <div><dt>Backend</dt><dd>Java, Spring Boot, REST APIs, PostgreSQL</dd></div>
-        <div><dt>Systems</dt><dd>C, C++, Linux, networking, concurrency</dd></div>
-        <div><dt>Frontend</dt><dd>JavaScript, TypeScript, React, HTML, CSS</dd></div>
-        <div><dt>Infrastructure</dt><dd>Docker, NGINX, Git</dd></div>
-      </dl>
-    </section>
-
-    <section class="section" aria-labelledby="github-title" id="github">
-      <div class="section-heading"><h2 id="github-title">GitHub</h2><a href="https://github.com/aminekell" class="quiet-link">@aminekell ↗</a></div>
-      <details class="repo-index">
-        <summary><span>Browse my public repositories</span><span class="summary-icon" aria-hidden="true"></span></summary>
-        <div class="repo-panel">
-          <p id="repo-status" role="status" class="repo-status">Browse the saved repository index.</p>
-          <div class="repo-terminal__controls" hidden>
-            <label>Search<input id="repo-search" type="search" placeholder="Search repositories"></label>
-            <label>Language<select id="repo-language"><option value="">All languages</option></select></label>
-          </div>
-          <p id="repo-count" class="repo-count" aria-live="polite"></p>
-          <ul id="repo-results" class="repo-results"><li><a href="https://github.com/aminekell?tab=repositories">View all repositories on GitHub ↗</a></li></ul>
-        </div>
-      </details>
-    </section>
-
-    <section class="section contact" id="contact" aria-labelledby="contact-title">
-      <h2 id="contact-title">Let's connect.</h2>
-      <p>I'm happy to talk about software engineering, interesting projects and opportunities.</p>
-      <div class="intro-links">
-        <a class="primary-link" href="https://www.linkedin.com/in/amine-kella-99914b280/">Get in touch ↗</a>
-        <a class="text-link" href="https://github.com/aminekell">GitHub ↗</a>
-      </div>
-    </section>
-  </main>
-  <footer class="container site-footer"><span>Amine Kella</span><a href="#top">Back to top ↑</a></footer>
+  <div id="root"><!-- PORTFOLIO_CONTENT --></div>
 </body>
 </html>

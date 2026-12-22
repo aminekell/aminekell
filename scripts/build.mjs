@@ -1,14 +1,15 @@
-/** Validate the buildless site and stage exactly what Pages will publish. */
-import {readFile, readdir, stat, mkdir, rm, cp} from 'node:fs/promises';
+/** Build the React homepage and stage the static portfolio and laboratory. */
+import {readFile, readdir, stat, mkdir, rm, cp, writeFile} from 'node:fs/promises';
 import {resolve, dirname} from 'node:path';
-import {fileURLToPath} from 'node:url';
+import {fileURLToPath, pathToFileURL} from 'node:url';
 import {spawnSync} from 'node:child_process';
+import {build} from 'esbuild';
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const source=resolve(root,'portfolio');
 const files=await readdir(source,{recursive:true,withFileTypes:true});
 const pages=['index.html','lab.html'];
 const entryFiles=[
- '.gitkeep', ...pages, 'minimal.css', 'request-trace.js', 'github-explorer.js', 'github-repositories.json',
+ '.gitkeep', ...pages, 'portfolio.css',
  'vendor/three.module.js', 'vendor/THREE-LICENSE.txt',
  'fieldwork.css', 'fieldwork.js', 'field-map.js', 'simulations.js', 'lab-renderer.js', 'fallback-map.svg',
 ];
@@ -39,6 +40,7 @@ for(const page of pages) {
  if(new Set(ids).size!==ids.length)throw new Error(`Duplicate HTML id in ${page}`);
  for(const match of html.matchAll(/(?:src|href)="([^"#]+)"/g)) {
   const ref=match[1];if(/^(https?:|data:)/.test(ref))continue;
+  if(page==='index.html' && ref==='portfolio-app.js')continue;
   if(ref.startsWith('/'))throw new Error(`Root-relative asset breaks project Pages: ${ref}`);
   await stat(resolve(source,ref));
  }
@@ -52,5 +54,28 @@ for(const file of filePaths){
  const destination=resolve(dist,file.slice(source.length+1));
  await mkdir(dirname(destination),{recursive:true});await cp(file,destination);
 }
-const bytes=(await Promise.all(filePaths.map(async f=>(await stat(f)).size))).reduce((a,b)=>a+b,0);
-console.log(`Static build validated: ${filePaths.length} files, ${bytes.toLocaleString()} bytes. Output: dist/ (relative assets, no runtime dependencies).`);
+await build({
+ entryPoints: [resolve(source, 'portfolio-client.jsx')],
+ outfile: resolve(dist, 'portfolio-app.js'),
+ bundle: true,
+ format: 'esm',
+ minify: true,
+ define: {'process.env.NODE_ENV': '"production"'},
+});
+const renderer = resolve(dist, 'render-portfolio.mjs');
+await build({
+ entryPoints: [resolve(root, 'scripts/render-portfolio.jsx')],
+ outfile: renderer,
+ bundle: true,
+ platform: 'node',
+ format: 'esm',
+ packages: 'external',
+ define: {'process.env.NODE_ENV': '"production"'},
+});
+const {markup}=await import(pathToFileURL(renderer).href);
+const home=resolve(dist,'index.html');
+const template=await readFile(home,'utf8');
+await writeFile(home,template.replace('<!-- PORTFOLIO_CONTENT -->',markup));
+await rm(renderer);
+const bytes=(await Promise.all([...filePaths.map(file=>resolve(dist,file.slice(source.length+1))),resolve(dist,'portfolio-app.js')].map(async file=>(await stat(file)).size))).reduce((a,b)=>a+b,0);
+console.log(`React homepage rendered and bundled. Static build validated: ${(filePaths.length+1)} files, ${bytes.toLocaleString()} bytes. Output: dist/`);
