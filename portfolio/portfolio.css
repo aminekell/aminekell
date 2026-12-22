@@ -855,3 +855,188 @@ kbd {
   inset: 0;
   border-radius: inherit;
 }
+
+/* Shared surface effects for every project, repository, and the GitHub panel. */
+.spotlight-surface {
+  --spotlight-tint: rgba(184, 237, 131, 0.14);
+  --spot-x: 50%;
+  --spot-y: 50%;
+  position: relative;
+  isolation: isolate;
+}
+[data-theme='light'] .spotlight-surface {
+  --spotlight-tint: rgba(50, 106, 67, 0.12);
+}
+.spotlight-surface::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(
+    250px circle at var(--spot-x) var(--spot-y),
+    var(--spotlight-tint),
+    transparent 78%
+  );
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+.spotlight-surface:hover::before,
+.spotlight-surface:focus-within::before {
+  opacity: 1;
+}
+.github-overview {
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.github-overview:hover,
+.github-overview:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.12);
+}
+.language-chart span {
+  transition: opacity 0.2s ease;
+}
+.language-chart span[data-dimmed='true'] {
+  opacity: 0.24;
+}
+.language-legend {
+  gap: 0.1rem 0.6rem;
+}
+.language-legend li {
+  display: block;
+}
+.language-filter-link {
+  display: grid;
+  grid-template-columns: 7px 1fr auto;
+  align-items: center;
+  gap: 0.35rem;
+  border: 1px solid transparent;
+  padding: 0.2rem 0.3rem;
+  border-radius: 4px;
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease,
+    color 0.2s ease;
+}
+.language-filter-link:hover,
+.language-filter-link:focus-visible,
+.language-filter-link[data-selected='true'] {
+  border-color: var(--line);
+  background: var(--muted-bg);
+  color: var(--ink);
+}
+.language-filter-link[data-selected='true'] {
+  border-color: var(--accent);
+}
+.project-arrow span,
+.repo-name span,
+.button-primary span,
+.button-secondary span,
+.overview-link span {
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+.project-card:hover .project-arrow span,
+.repository-card:hover .repo-name span,
+.project-card:focus-within .project-arrow span,
+.repository-card:focus-within .repo-name span {
+  transform: translate(2px, -2px);
+}
+.button-secondary:hover span,
+.button-primary:hover span {
+  transform: translateX(2px);
+}
+.overview-link:hover span {
+  transform: translateX(3px);
+}
+.button-primary:active,
+.button-secondary:active,
+.theme-toggle:active,
+.show-more:active {
+  transform: scale(0.98);
+}
+.site-header nav a::after {
+  content: '';
+  position: absolute;
+  bottom: 0.25rem;
+  height: 2px;
+  width: 100%;
+  left: 0;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.22s ease;
+}
+.site-header nav a:hover::after,
+.site-header nav .nav-active::after {
+  transform: scaleX(1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .spotlight-surface::before {
+    background: none;
+  }
+  .project-card:hover .project-arrow span,
+  .repository-card:hover .repo-name span,
+  .project-card:focus-within .project-arrow span,
+  .repository-card:focus-within .repo-name span,
+  .button-secondary:hover span,
+  .button-primary:hover span,
+  .overview-link:hover span,
+  .button-primary:active,
+  .button-secondary:active,
+  .theme-toggle:active,
+  .show-more:active {
+    transform: none;
+  }
+}
+
+.skill-list .skill-link {
+  padding: 0;
+  border-color: var(--line);
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+.skill-link a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.55rem;
+}
+.skill-link a span {
+  color: var(--accent);
+  font-size: 0.72rem;
+}
+.skill-link:hover,
+.skill-link:focus-within {
+  border-color: var(--accent);
+  background: var(--muted-bg);
+}
+.repo-results-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.7rem;
+}
+.clear-filters {
+  display: inline-flex;
+  gap: 0.25rem;
+  align-items: center;
+  background: transparent;
+  border: 0;
+  color: var(--accent);
+  padding: 0.1rem 0.2rem;
+  font: inherit;
+}
+.clear-filters:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.portfolio {
+  transition:
+    background-color 0.22s ease,
+    color 0.22s ease;
+}
