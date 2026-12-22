@@ -8,7 +8,7 @@ const source=resolve(root,'portfolio');
 const files=await readdir(source,{recursive:true,withFileTypes:true});
 const pages=['index.html','lab.html'];
 const entryFiles=[
- '.gitkeep', ...pages, 'minimal.css', 'github-explorer.js', 'github-repositories.json',
+ '.gitkeep', ...pages, 'minimal.css', 'request-trace.js', 'github-explorer.js', 'github-repositories.json',
  'vendor/three.module.js', 'vendor/THREE-LICENSE.txt',
  'fieldwork.css', 'fieldwork.js', 'field-map.js', 'simulations.js', 'lab-renderer.js', 'fallback-map.svg',
 ];
