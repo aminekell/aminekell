@@ -1,4 +1,4 @@
-<a href="https://aminekell.github.io/aminekell/">
+<!-- <a href="https://aminekell.github.io/aminekell/">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/aminekell/aminekell/main/assets/profile-cover-dark.svg" />
     <img src="assets/profile-cover-light.svg" alt="Amine Kella. Systems curious. Backend focused. A ribbon from Project Ø connects the profile to my portfolio." width="100%" />
@@ -13,7 +13,7 @@
   <a href="https://www.linkedin.com/in/amine-kella-99914b280/">LinkedIn</a>
 </p>
 
-<br />
+<br /> -->
 
 I'm Amine, a **software engineering student at 1337 Khouribga**. I like understanding what happens underneath: how processes communicate, how services connect, and how a system holds together. My learning path also includes **ALX Software Engineering**.
 
