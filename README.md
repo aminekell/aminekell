@@ -1,4 +1,4 @@
-<!-- <a href="https://aminekell.github.io/aminekell/">
+<!-- <a href="https://amine-kella-engineering.ochreflora128.chatgpt.site/">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/aminekell/aminekell/main/assets/profile-cover-dark.svg" />
     <img src="assets/profile-cover-light.svg" alt="Amine Kella. Systems curious. Backend focused. A ribbon from Project Ø connects the profile to my portfolio." width="100%" />
@@ -6,7 +6,7 @@
 </a>
 
 <p align="center">
-  <a href="https://aminekell.github.io/aminekell/"><strong>Explore my portfolio ↗</strong></a>
+  <a href="https://amine-kella-engineering.ochreflora128.chatgpt.site/"><strong>Explore my portfolio ↗</strong></a>
   &nbsp; · &nbsp;
   <a href="https://github.com/aminekell?tab=repositories">Repositories</a>
   &nbsp; · &nbsp;
@@ -23,7 +23,7 @@ My current focus is **Java, Spring Boot, and backend development**, grounded in 
 
 | Project | What I explored |
 | :--- | :--- |
-| **[Portfolio](https://aminekell.github.io/aminekell/)** | Selected projects, source code, and browser experiments. |
+| **[Portfolio](https://amine-kella-engineering.ochreflora128.chatgpt.site/)** | Selected projects, source code, and browser experiments. |
 | **[HirePath · ft_transcendence](https://github.com/aminekell/42-ft-transcendence)** | A team recruitment platform with React, NestJS, and Spring Boot. I worked on company profiles, onboarding, and dashboard integrations. |
 | **[Inception](https://github.com/aminekell/Inception)** | Docker Compose, NGINX, WordPress, and MariaDB. HTTPS, service networking, and persistent storage. |
 | **[Minishell](https://github.com/aminekell/42-minishell)** | A shell built around parsing, processes, pipes, and redirections. |
