@@ -4,13 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - "portfolio/**"
-      - "scripts/build.mjs"
-      - "test/**"
-      - "package.json"
-      - "package-lock.json"
-      - "scripts/render-portfolio.jsx"
-      - "scripts/sync-github.mjs"
+      - "portfolio/engineering/**"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 
@@ -31,22 +25,17 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Install dependencies
-        run: npm ci
-      - name: Verify deterministic models
-        run: npm test
-      - name: Refresh public repository snapshot
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-        run: node scripts/sync-github.mjs
-      - name: Validate and stage static portfolio
-        run: npm run build
+      - name: Build and check the engineering portfolio
+        working-directory: portfolio/engineering
+        run: |
+          npm run build
+          npm test
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload portfolio
         uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: portfolio/engineering/dist
 
   deploy:
     environment:

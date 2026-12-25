@@ -1,0 +1,10 @@
+{
+  "name": "amine-student",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "python3 -m http.server 4194 --bind 127.0.0.1 --directory dist",
+    "build": "node build.mjs",
+    "test": "node --test check.mjs"
+  }
+}
