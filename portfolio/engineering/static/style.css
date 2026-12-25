@@ -129,6 +129,16 @@ nav a,footer a,.social a,#toggle,.heading a{min-height:44px;align-content:center
  outline:2px solid var(--accent);border-radius:50%;
 }
 .portrait img{width:100%;transform:scale(2.12);transform-origin:55% 35%}
+.portrait:focus-visible{outline-offset:5px}
+#photo{
+ width:min(460px,90vw,80dvh);border:0;padding:0;margin:auto;border-radius:16px;
+ background:var(--paper);color:var(--ink);box-shadow:0 16px 60px #0004;
+}
+#photo::backdrop{background:rgb(12 16 28 / 72%)}
+#photo img{width:100%}
+#photo button{justify-content:center;width:100%;min-height:52px;font-weight:650}
+#photo button:focus-visible{outline-offset:-5px}
+#photo button:hover{color:var(--accent)}
 .eyebrow{text-transform:uppercase;letter-spacing:.085em;gap:12px}
 .eyebrow:before{content:"";background:var(--accent);width:30px;height:3px}
 h1,h2,h3,p{margin:0}

@@ -109,7 +109,14 @@ const bio = 'I’m a software engineering student based in Casablanca, Morocco. 
 const approach = 'I like to follow a request from start to finish. In a shell, that means tracing a command through a pipe. In a web application, it means following the request from the proxy to the database.';
 const home = `<section class="intro" aria-labelledby="name"><div class="hero wrap">
 <div><div class="profile-intro">
-  <a class="portrait" href="assets/amine.png" aria-label="View full photo of Amine Kella"><img src="assets/amine.png" width="460" height="460" fetchpriority="high" alt="Amine Kella"></a>
+  <button type="button" class="portrait" popovertarget="photo" aria-label="View full photo of Amine Kella"><img src="assets/amine.png" width="460" height="460" fetchpriority="high" alt="Amine Kella"></button>
+  <div id="photo" popover role="dialog" aria-label="Photo of Amine Kella">
+    <img src="assets/amine.png" width="460" height="460" alt="Amine Kella">
+    <button type="button" popovertarget="photo" popovertargetaction="hide" autofocus>
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" stroke="currentColor" stroke-width="2"><path d="M3 3l12 12M15 3L3 15"/></svg>
+      Close photo
+    </button>
+  </div>
   <p class="eyebrow">Junior software engineer</p>
 </div>
 <h1 id="name">Amine Kella<span>.</span></h1>
