@@ -108,7 +108,10 @@ for (const p of projects) await writeFile('dist/'+p.slug+'.html',project(p));
 const bio = 'I’m a software engineering student based in Casablanca, Morocco. I joined 1337 Coding School in Khouribga, part of the 42 Network, in 2023. I started with C and C++ on Linux and now work across Spring Boot and React.';
 const approach = 'I like to follow a request from start to finish. In a shell, that means tracing a command through a pipe. In a web application, it means following the request from the proxy to the database.';
 const home = `<section class="intro" aria-labelledby="name"><div class="hero wrap">
-<div><p class="eyebrow">Junior software engineer</p>
+<div><div class="profile-intro">
+  <a class="portrait" href="assets/amine.png" aria-label="View full photo of Amine Kella"><img src="assets/amine.png" width="460" height="460" fetchpriority="high" alt="Amine Kella"></a>
+  <p class="eyebrow">Junior software engineer</p>
+</div>
 <h1 id="name">Amine Kella<span>.</span></h1>
 <p class="lead">I build <strong>backend services</strong> with Java and Spring Boot, connect them to React interfaces and write systems software in C and C++.</p>
 <div class="actions"><a class="btn" href="#work">View selected work ${icon('down')}</a><div class="social">${social}</div></div></div>
