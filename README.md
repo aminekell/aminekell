@@ -1,55 +1,57 @@
-<!-- <a href="https://aminekell.github.io/aminekell/">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/aminekell/aminekell/main/assets/profile-cover-dark.svg" />
-    <img src="assets/profile-cover-light.svg" alt="Amine Kella. Systems curious. Backend focused. A ribbon from Project Ø connects the profile to my portfolio." width="100%" />
-  </picture>
+<a href="https://aminekell.github.io/aminekell/">
+  <img src="assets/engineering-cover.svg" alt="Amine Kella — Software engineering student, backend and systems. Open my portfolio." width="100%" />
 </a>
 
 <p align="center">
-  <a href="https://aminekell.github.io/aminekell/"><strong>Explore my portfolio ↗</strong></a>
+  <strong><a href="https://aminekell.github.io/aminekell/">Portfolio ↗</a></strong>
   &nbsp; · &nbsp;
   <a href="https://github.com/aminekell?tab=repositories">Repositories</a>
   &nbsp; · &nbsp;
   <a href="https://www.linkedin.com/in/amine-kella-99914b280/">LinkedIn</a>
 </p>
 
-<br /> -->
+I’m Amine, a software engineering student at **1337 Khouribga**. I work with **Java and Spring Boot** on the backend and **C and C++** on Linux. I’ve also studied software engineering through **ALX**.
 
-I'm Amine, a **software engineering student at 1337 Khouribga**. I like understanding what happens underneath: how processes communicate, how services connect, and how a system holds together. My learning path also includes **ALX Software Engineering**.
+My favorite debugging question is **“Where did the data stop moving?”** In a shell, I trace which process still holds a pipe open. In an IRC server, I check whether the last read brought in a complete command.
 
-My current focus is **Java, Spring Boot, and backend development**, grounded in C, C++, and Linux.
+## Selected work
 
-### 01 / Selected work
+| Project | Engineering problem | Explore |
+| :--- | :--- | :--- |
+| **[HirePath · ft_transcendence](https://aminekell.github.io/aminekell/hirepath.html)** | Our team of five built a recruitment platform with React, NestJS and Spring Boot. | [Case study ↗](https://aminekell.github.io/aminekell/hirepath.html) |
+| **[Minishell](https://github.com/aminekell/42-minishell)** | Keep quotes intact while parsing a command, then connect processes and close unused pipe ends so readers can finish. | [Linux startup fix](https://github.com/aminekell/42-minishell/commit/55b497fda2758cee5fa80c4ac7cba9838d00793b) |
+| **[ft_irc](https://github.com/aminekell/42-ft-irc)** | Handle multiple clients with nonblocking sockets and `poll()`. A single IRC command can arrive across several reads. | [Read the server](https://github.com/aminekell/42-ft-irc/blob/main/server/Server.cpp#L309-L360) |
+| **[Inception](https://github.com/aminekell/Inception)** | Serve WordPress over HTTPS while keeping NGINX, WordPress and MariaDB in separate containers with persistent storage. | [Inspect the stack](https://github.com/aminekell/Inception/blob/main/srcs/docker-compose.yml) |
 
-| Project | What I explored |
-| :--- | :--- |
-| **[Portfolio](https://aminekell.github.io/aminekell/)** | Selected projects, source code, and browser experiments. |
-| **[HirePath · ft_transcendence](https://aminekell.github.io/aminekell/hirepath.html)** | Our team of five built a recruitment platform with React, NestJS and Spring Boot. Try the company directory search in our case study. |
-| **[Inception](https://github.com/aminekell/Inception)** | Docker Compose, NGINX, WordPress, and MariaDB. HTTPS, service networking, and persistent storage. |
-| **[Minishell](https://github.com/aminekell/42-minishell)** | A shell built around parsing, processes, pipes, and redirections. |
-| **[cub3D](https://github.com/aminekell/42-cub3d)** | A first-person view built from a 2D map using raycasting. |
-| **[ft_irc](https://github.com/aminekell/42-ft-irc)** | A C++98 IRC server with nonblocking sockets, channels, and message routing. |
-| **[Philosophers](https://github.com/aminekell/42-philosophers)** | A C simulation exploring concurrency with POSIX threads, mutexes, and semaphores. |
+### Try a pipeline in Minishell
 
-### 02 / My workbench
+After building [Minishell](https://github.com/aminekell/42-minishell#build-and-run), run this at the shell prompt.
+
+```sh
+echo "one | two" | wc -c
+```
+
+The result should be **10**. The quoted `|` counts as one character. The second pipe sends nine characters and a newline to `wc`. If the count never appears, check which process still has the pipe open for writing.
+
+## Tools I use
 
 | Area | Tools |
 | :--- | :--- |
-| **Backend** | Java · Spring Boot · REST APIs · PostgreSQL |
-| **Systems** | C · C++ · Linux |
-| **Web** | JavaScript · TypeScript · React · HTML · CSS |
-| **Delivery** | Docker · NGINX · Git |
+| Backend | Java · Spring Boot · REST APIs · PostgreSQL |
+| Systems | C · C++ · Linux · POSIX threads · Sockets |
+| Web | TypeScript · JavaScript · React · HTML · CSS |
+| Infrastructure | Docker Compose · NGINX · Git |
 
-### 03 / Foundations
+## Coursework
 
-The 1337 curriculum took me through memory, concurrency, networking, and graphics. Explore the source and build instructions for each published project.
+At 1337 I’ve worked on memory management, concurrency, networking and graphics. Two projects you can see in action are [cub3D](https://github.com/aminekell/42-cub3d), which turns a grid into a first-person view, and [Philosophers](https://github.com/aminekell/42-philosophers), where threads compete for shared forks.
 
 <details>
-<summary><strong>Browse all 21 published 42 projects</strong></summary>
+<summary><strong>Browse the project archive by topic</strong></summary>
 
 | Area | Repositories |
 | --- | --- |
-| Applications and infrastructure | [HirePath](https://aminekell.github.io/aminekell/hirepath.html) |
+| Applications and infrastructure | [HirePath](https://aminekell.github.io/aminekell/hirepath.html) · [Inception](https://github.com/aminekell/Inception) |
 | Systems and C libraries | [Minishell](https://github.com/aminekell/42-minishell) · [Philosophers](https://github.com/aminekell/42-philosophers) · [Minitalk](https://github.com/aminekell/42-minitalk) · [Libft](https://github.com/aminekell/42-libft) · [ft_printf](https://github.com/aminekell/42-ft-printf) · [get_next_line](https://github.com/aminekell/42-get-next-line) |
 | Networking and graphics | [ft_irc](https://github.com/aminekell/42-ft-irc) · [NetPractice](https://github.com/aminekell/42-netpractice) · [cub3D](https://github.com/aminekell/42-cub3d) · [fract-ol](https://github.com/aminekell/42-fractol) |
 | C++98 modules | [C++ 00 · Fundamentals](https://github.com/aminekell/42-cpp00) · [C++ 01 · Memory and references](https://github.com/aminekell/42-cpp01) · [C++ 02 · Fixed point](https://github.com/aminekell/42-cpp02) · [C++ 03 · Inheritance](https://github.com/aminekell/42-cpp03) · [C++ 04 · Polymorphism](https://github.com/aminekell/42-cpp04) · [C++ 05 · Exceptions](https://github.com/aminekell/42-cpp05) · [C++ 06 · Casts](https://github.com/aminekell/42-cpp06) · [C++ 07 · Templates](https://github.com/aminekell/42-cpp07) · [C++ 08 · Containers](https://github.com/aminekell/42-cpp08) · [C++ 09 · STL algorithms](https://github.com/aminekell/42-cpp09) |
@@ -109,19 +111,13 @@ Scores from my course record. A dash means no score was listed.
 <details>
 <summary>Contribution trail</summary>
 
-An animated trace of my GitHub contributions.
-
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/aminekell/aminekell/output/github-contribution-grid-snake-dark.svg" />
-  <img src="https://raw.githubusercontent.com/aminekell/aminekell/output/github-contribution-grid-snake.svg" alt="A terracotta snake tracing my GitHub contribution grid" width="100%" />
+  <img src="https://raw.githubusercontent.com/aminekell/aminekell/output/github-contribution-grid-snake.svg" alt="An animated snake tracing my GitHub contributions" width="100%" />
 </picture>
 
 </details>
 
-<br />
-
 ---
 
-*Understanding is a form of making.*
-
-[Start a conversation ↗](https://www.linkedin.com/in/amine-kella-99914b280/)
+**Get in touch** · For junior backend roles, internships or collaborations, [message me on LinkedIn](https://www.linkedin.com/in/amine-kella-99914b280/) or [email me through my portfolio](https://aminekell.github.io/aminekell/#contact).
