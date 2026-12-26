@@ -117,10 +117,10 @@ const home = `<section class="intro" aria-labelledby="name"><div class="hero wra
       Close photo
     </button>
   </div>
-  <p class="eyebrow">Software Engineer</p>
+  <div class="profile-label"><p class="role">Software Engineer</p><p class="location">Casablanca, Morocco</p></div>
 </div>
 <h1 id="name">Amine Kella<span>.</span></h1>
-<p class="lead">I write software in Java, C and C++. My projects range from a Unix shell and a chat server to a recruitment platform built with my team.</p>
+<p class="lead">I work in Java, C and C++. With my teammates, I’ve built a Unix shell, a chat server and a recruitment platform.</p>
 <div class="actions"><a class="btn" href="#work">View selected work ${icon('down')}</a><div class="social">${social}</div></div></div>
 <div class="workstation">
 <svg class="sky" aria-hidden="true" viewBox="-120 -100 1440 1000" fill="none">
