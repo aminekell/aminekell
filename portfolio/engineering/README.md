@@ -1,4 +1,4 @@
-# Amine Kella — student portfolio
+# Amine Kella — Software Engineer portfolio
 
 Use Node.js 22+ and Python 3. No dependency installation or secrets required.
 

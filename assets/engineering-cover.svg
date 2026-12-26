@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="340" viewBox="0 0 1200 340" role="img" aria-labelledby="title desc">
-  <title id="title">Amine Kella — Backend and systems</title>
+  <title id="title">Amine Kella — Software Engineer</title>
   <desc id="desc">A smiling desktop computer, a keyboard and a blue mug beside Amine’s name.</desc>
   <defs>
     <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
@@ -35,10 +35,10 @@
   <g fill="#161c34" font-family="Arial,Helvetica,sans-serif">
     <rect x="60" y="61" width="53" height="45" rx="10"/>
     <path d="M73 73l12 8-12 8m14 4h12" stroke="#7da8ff" stroke-width="3.8" stroke-linecap="round" fill="none"/>
-    <text x="132" y="91" font-family="monospace" font-size="18" font-weight="bold" letter-spacing="2.1">SOFTWARE ENGINEERING STUDENT</text>
+    <text x="132" y="91" font-family="monospace" font-size="18" font-weight="bold" letter-spacing="2.1">CASABLANCA · MOROCCO</text>
     <text x="53" y="205" font-size="101" font-weight="bold" letter-spacing="-6">Amine Kella<tspan fill="#235ef2">.</tspan></text>
     <path d="M63 240l-8 32h10l8-32Z" fill="#235ef2"/>
-    <text x="90" y="269" font-size="35" font-weight="bold" letter-spacing="-1.3">Backend &amp; systems</text>
+    <text x="90" y="269" font-size="35" font-weight="bold" letter-spacing="-1.3">Software Engineer</text>
   </g>
   <g stroke="#2866ed" stroke-width="2" fill="none">
     <ellipse cx="907" cy="173" rx="270" ry="111" transform="rotate(-15 907 173)" stroke-dasharray="3 7" opacity=".45"/>

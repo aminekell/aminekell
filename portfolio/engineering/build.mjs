@@ -7,8 +7,8 @@ await cp('static', 'dist', {recursive:true});
 const github = 'https://github.com/aminekell';
 const linkedin = 'https://www.linkedin.com/in/amine-kella-99914b280/';
 const email = 'amine.kella.swe@gmail.com';
-const title = 'Amine Kella — Junior Software Engineer';
-const description = 'Amine Kella, junior software engineer in Casablanca, Morocco. Explore my work on HirePath, Minishell and ft_irc using Spring Boot, React, C and C++.';
+const title = 'Amine Kella — Software Engineer';
+const description = 'Amine Kella, Software Engineer in Casablanca, Morocco. Explore my work on HirePath, Minishell and ft_irc using Spring Boot, React, C and C++.';
 const paths = {
   down: '<path d="M12 3v17m-7-7 7 7 7-7"/>',
   download: '<path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/>',
@@ -33,7 +33,7 @@ function page(heading, content, summary=description) {
 <meta property="og:description" content="${summary}">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://aminekell.github.io/aminekell/assets/social.jpg">
-<meta property="og:image:alt" content="Amine Kella, junior software engineer. Backend and systems projects.">
+<meta property="og:image:alt" content="Amine Kella, Software Engineer. Portfolio and selected projects.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="style.css"><script defer src="site.js"></script>
 </head>
@@ -105,7 +105,7 @@ function project(p) {
 }
 for (const p of projects) await writeFile('dist/'+p.slug+'.html',project(p));
 
-const bio = 'I’m a software engineering student based in Casablanca, Morocco. I joined 1337 Coding School in Khouribga, part of the 42 Network, in 2023. I started with C and C++ on Linux and now work across Spring Boot and React.';
+const bio = 'I’m a software engineer based in Casablanca, Morocco. I joined 1337 Coding School in Khouribga, part of the 42 Network, in 2023. I started with C and C++ on Linux and now work across Spring Boot and React.';
 const approach = 'I like to follow a request from start to finish. In a shell, that means tracing a command through a pipe. In a web application, it means following the request from the proxy to the database.';
 const home = `<section class="intro" aria-labelledby="name"><div class="hero wrap">
 <div><div class="profile-intro">
@@ -117,10 +117,10 @@ const home = `<section class="intro" aria-labelledby="name"><div class="hero wra
       Close photo
     </button>
   </div>
-  <p class="eyebrow">Junior software engineer</p>
+  <p class="eyebrow">Software Engineer</p>
 </div>
 <h1 id="name">Amine Kella<span>.</span></h1>
-<p class="lead">I build <strong>backend services</strong> with Java and Spring Boot, connect them to React interfaces and write systems software in C and C++.</p>
+<p class="lead">I write software in Java, C and C++. My projects range from a Unix shell and a chat server to a recruitment platform built with my team.</p>
 <div class="actions"><a class="btn" href="#work">View selected work ${icon('down')}</a><div class="social">${social}</div></div></div>
 <div class="workstation">
 <svg class="sky" aria-hidden="true" viewBox="-120 -100 1440 1000" fill="none">
@@ -166,11 +166,11 @@ const home = `<section class="intro" aria-labelledby="name"><div class="hero wra
 <h3>PrompTrial · 2026</h3><p>I built a Spring Boot and React prototype for comparing prompts through blind judging and scorecard validation.</p>
 <h3><a href="${github}/Inception">Inception</a> · 2026</h3><p>I used Docker to run NGINX, WordPress and MariaDB with TLS and persistent storage.</p>
 <h3><a href="${github}/42-philosophers">Philosophers</a> · 2025</h3><p>I used POSIX mutexes and semaphores to coordinate threads and processes and detect starvation.</p></div></section>
-<section id="contact" class="wrap"><h2>Get in touch</h2><p>For junior roles, internships or collaborations, send a brief description and a timeline. I’ll reply by email about fit and availability.</p>
+<section id="contact" class="wrap"><h2>Get in touch</h2><p>For software engineering roles or collaborations, send a brief description and a timeline. I’ll reply by email about fit and availability.</p>
 <a class="btn" href="mailto:${email}">${icon('mail')} ${email}</a></section>`;
 await writeFile('dist/index.html',page(title,home));
 const resume = `<article class="reading resume">
-<h1>Amine Kella</h1><p class="lead">Junior Software Engineer · Casablanca, Morocco</p>
+<h1>Amine Kella</h1><p class="lead">Software Engineer · Casablanca, Morocco</p>
 <p><a href="mailto:${email}">${email}</a> · <a href="${github}">GitHub</a> · <a href="${linkedin}">LinkedIn</a></p>
 ${cv}
 <h2>Education</h2><p>1337 Coding School (42 Network), Khouribga, Morocco · 2023–present<br>Project-based software engineering program</p>
@@ -185,4 +185,4 @@ ${cv}
 <h3>C++ modules · 42 coursework</h3><p>I implemented a bounds-checked array template with deep copying and merge-insertion sorting using the STL.</p>
 <h2>Technical skills</h2><p>Java, C, C++, TypeScript, JavaScript, SQL, Spring Boot, Spring Data JPA, REST APIs, PostgreSQL, NestJS, React, Git, GitHub Actions, Maven, Docker and Linux.</p>
 <h2>Languages</h2><p>Arabic (native) · English (B2) · French (A2)</p></article>`;
-await writeFile('dist/cv.html',page('Amine Kella — CV',resume,'Junior software engineer in Casablanca with project experience in Spring Boot, React and C/C++ systems programming.'));
+await writeFile('dist/cv.html',page('Amine Kella — CV',resume,'Software Engineer in Casablanca with project experience in Spring Boot, React and C/C++ systems programming.'));

@@ -1,5 +1,5 @@
 <a href="https://aminekell.github.io/aminekell/">
-  <img src="assets/engineering-cover.svg" alt="Amine Kella — Software engineering student, backend and systems. Open my portfolio." width="100%" />
+  <img src="assets/engineering-cover.svg" alt="Amine Kella — Software Engineer. Open my portfolio." width="100%" />
 </a>
 
 <p align="center">
@@ -10,7 +10,7 @@
   <a href="https://www.linkedin.com/in/amine-kella-99914b280/">LinkedIn</a>
 </p>
 
-I’m Amine, a software engineering student at **1337 Khouribga**. I work with **Java and Spring Boot** on the backend and **C and C++** on Linux. I’ve also studied software engineering through **ALX**.
+I’m Amine, a **Software Engineer** based in Casablanca, Morocco. I study at **1337 Khouribga** and have also studied software engineering through **ALX**.
 
 My favorite debugging question is **“Where did the data stop moving?”** In a shell, I trace which process still holds a pipe open. In an IRC server, I check whether the last read brought in a complete command.
 
@@ -37,7 +37,7 @@ The result should be **10**. The quoted `|` counts as one character. The second 
 
 | Area | Tools |
 | :--- | :--- |
-| Backend | Java · Spring Boot · REST APIs · PostgreSQL |
+| Java and databases | Java · Spring Boot · REST APIs · PostgreSQL |
 | Systems | C · C++ · Linux · POSIX threads · Sockets |
 | Web | TypeScript · JavaScript · React · HTML · CSS |
 | Infrastructure | Docker Compose · NGINX · Git |
@@ -120,4 +120,4 @@ Scores from my course record. A dash means no score was listed.
 
 ---
 
-**Get in touch** · For junior backend roles, internships or collaborations, [message me on LinkedIn](https://www.linkedin.com/in/amine-kella-99914b280/) or [email me through my portfolio](https://aminekell.github.io/aminekell/#contact).
+**Get in touch** · For software engineering roles or collaborations, [message me on LinkedIn](https://www.linkedin.com/in/amine-kella-99914b280/) or [email me through my portfolio](https://aminekell.github.io/aminekell/#contact).
