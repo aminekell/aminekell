@@ -1,13 +1,13 @@
 export const projects = [
   {
     name: 'HirePath', slug: 'hirepath', year: 2026,
-    tools: ['Spring Boot', 'React', 'PostgreSQL'], role: 'Team of 5',
-    summary: 'The five of us built a recruitment platform where employers manage their profiles and candidates search for companies.',
-    problem: 'A candidate might type “nova” when the employer registered as “Nova Labs”. How could we match both spellings and keep half-finished profiles out of the directory?',
-    contribution: 'We connected React onboarding forms to a Spring Boot service through a NestJS gateway. Each company profile belongs to an account. Employers can save their details, update their logo and manage their public profile.',
-    constraint: 'We filtered completed profiles in PostgreSQL before splitting the results into pages. Our JPQL query compares both names in lowercase and looks for the search term anywhere in the company name. An empty search includes every completed profile.',
-    learning: 'A page of two companies can mean two matches or the first two of many. We returned the total match count, page count and navigation flags alongside the results so the directory could tell those cases apart.',
-    evidence: 'We checked both the account role and the company owner before allowing changes. For logos, we checked the file type, decoded the image and enforced a 5 MiB limit before storing JPEG or PNG files in MinIO.'
+    tools: ['Spring Boot', 'React', 'PostgreSQL'], role: 'Team developer',
+    summary: 'I built the company profiles and searchable directory for a recruitment platform, from the React forms to the database.',
+    problem: 'How can people find companies by name while giving only authorized account owners the ability to change their profiles?',
+    contribution: 'I built the company features in a Spring Boot microservice. I linked each company to an account and implemented onboarding, profile retrieval, edits and deletion with Spring Data JPA and PostgreSQL. On the frontend, I connected reusable React forms to typed Axios requests and added upload progress.',
+    constraint: 'The directory needed accurate counts without loading every company into the browser. I used a case-insensitive JPQL query with server-side pagination. Each response includes the result count and page metadata.',
+    learning: 'An edit form can validate fields, but the server still needs to decide who may change a record. I added role and ownership checks to the NestJS gateway for updates, uploads and deletion.',
+    evidence: 'I checked the MIME type, decoded the image and enforced a 5 MiB limit before storing JPEG and PNG files in MinIO. When a company was deleted, I also removed its stored objects.'
   },
   {
     name: 'Minishell', slug: 'minishell', year: 2025, repo: '42-minishell',
