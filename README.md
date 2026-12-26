@@ -24,7 +24,7 @@ My current focus is **Java, Spring Boot, and backend development**, grounded in 
 | Project | What I explored |
 | :--- | :--- |
 | **[Portfolio](https://aminekell.github.io/aminekell/)** | Selected projects, source code, and browser experiments. |
-| **[HirePath · ft_transcendence](https://github.com/aminekell/42-ft-transcendence)** | A team recruitment platform with React, NestJS, and Spring Boot. I worked on company profiles, onboarding, and dashboard integrations. |
+| **[HirePath · ft_transcendence](https://aminekell.github.io/aminekell/hirepath.html)** | Our team of five built a recruitment platform with React, NestJS and Spring Boot. Try the company directory search in our case study. |
 | **[Inception](https://github.com/aminekell/Inception)** | Docker Compose, NGINX, WordPress, and MariaDB. HTTPS, service networking, and persistent storage. |
 | **[Minishell](https://github.com/aminekell/42-minishell)** | A shell built around parsing, processes, pipes, and redirections. |
 | **[cub3D](https://github.com/aminekell/42-cub3d)** | A first-person view built from a 2D map using raycasting. |
@@ -49,7 +49,7 @@ The 1337 curriculum took me through memory, concurrency, networking, and graphic
 
 | Area | Repositories |
 | --- | --- |
-| Applications and infrastructure | [HirePath](https://github.com/aminekell/42-ft-transcendence) |
+| Applications and infrastructure | [HirePath](https://aminekell.github.io/aminekell/hirepath.html) |
 | Systems and C libraries | [Minishell](https://github.com/aminekell/42-minishell) · [Philosophers](https://github.com/aminekell/42-philosophers) · [Minitalk](https://github.com/aminekell/42-minitalk) · [Libft](https://github.com/aminekell/42-libft) · [ft_printf](https://github.com/aminekell/42-ft-printf) · [get_next_line](https://github.com/aminekell/42-get-next-line) |
 | Networking and graphics | [ft_irc](https://github.com/aminekell/42-ft-irc) · [NetPractice](https://github.com/aminekell/42-netpractice) · [cub3D](https://github.com/aminekell/42-cub3d) · [fract-ol](https://github.com/aminekell/42-fractol) |
 | C++98 modules | [C++ 00 · Fundamentals](https://github.com/aminekell/42-cpp00) · [C++ 01 · Memory and references](https://github.com/aminekell/42-cpp01) · [C++ 02 · Fixed point](https://github.com/aminekell/42-cpp02) · [C++ 03 · Inheritance](https://github.com/aminekell/42-cpp03) · [C++ 04 · Polymorphism](https://github.com/aminekell/42-cpp04) · [C++ 05 · Exceptions](https://github.com/aminekell/42-cpp05) · [C++ 06 · Casts](https://github.com/aminekell/42-cpp06) · [C++ 07 · Templates](https://github.com/aminekell/42-cpp07) · [C++ 08 · Containers](https://github.com/aminekell/42-cpp08) · [C++ 09 · STL algorithms](https://github.com/aminekell/42-cpp09) |

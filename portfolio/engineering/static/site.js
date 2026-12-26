@@ -65,3 +65,46 @@ if (face) {
     setTimeout(() => face.classList.remove('winking'), 960);
   });
 }
+
+// Small, fictional dataset for the public case study. No production requests.
+const directory = document.querySelector('.directory');
+if (directory) {
+  const companies = [
+    { name: 'Nova Labs', complete: true },
+    { name: 'Nova Studio', complete: false },
+    { name: 'Atlas Works', complete: true },
+    { name: 'Supernova Digital', complete: true },
+    { name: 'Bright Nova', complete: true },
+    { name: 'Cedar Systems', complete: true },
+  ];
+  const query = directory.querySelector('#query');
+  const list = directory.querySelector('#companies');
+  const previous = directory.querySelector('#previous');
+  const next = directory.querySelector('#next');
+  const size = 2;
+  function showPage(page) {
+    const term = query.value.toLowerCase();
+    const matches = companies.filter(company =>
+      company.complete && company.name.toLowerCase().includes(term)
+    );
+    const total = matches.length;
+    const pages = Math.ceil(total / size);
+    const start = page * size;
+    const rows = matches.slice(start, start + size).map(company => {
+      const row = document.createElement('li');
+      row.textContent = company.name;
+      return row;
+    });
+    list.replaceChildren(...rows);
+    directory.querySelector('#matches').textContent = total
+      ? `${total} ${total === 1 ? 'match' : 'matches'} · Page ${page + 1} of ${pages}`
+      : 'No matches. Try a different name.';
+    previous.disabled = page === 0;
+    next.disabled = page + 1 >= pages;
+    previous.onclick = () => showPage(page - 1);
+    next.onclick = () => showPage(page + 1);
+  }
+  query.addEventListener('input', () => showPage(0));
+  showPage(0);
+  directory.hidden = false;
+}

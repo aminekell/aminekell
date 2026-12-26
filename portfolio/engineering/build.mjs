@@ -8,7 +8,7 @@ const github = 'https://github.com/aminekell';
 const linkedin = 'https://www.linkedin.com/in/amine-kella-99914b280/';
 const email = 'amine.kella.swe@gmail.com';
 const title = 'Amine Kella — Junior Software Engineer';
-const description = 'Amine Kella, junior software engineer in Casablanca, Morocco. Explore my work on HirePath, Minishell and ft_irc using Spring Boot, React, C and C++.';
+const description = 'Amine Kella, junior software engineer in Casablanca, Morocco. Explore our team projects HirePath, Minishell and ft_irc using Spring Boot, React, C and C++.';
 const paths = {
   down: '<path d="M12 3v17m-7-7 7 7 7-7"/>',
   download: '<path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/>',
@@ -90,16 +90,32 @@ function card(p) {
   return `<article class="card"><a href="${p.slug}.html">
   <img alt="" ${p.slug==='minishell'?'class="blue-art" ':''}src="assets/${p.slug}.webp" width="840" height="320" loading="lazy">
   <div class="info"><h3>${p.name} ${icon('arrow')}</h3>
-  <p class="mono">${p.year} · ${p.repo?'42 team project':'Team project'}</p>
+  <p class="mono">${p.year} · ${p.repo?'42 team project':p.role}</p>
   <p>${p.summary}</p><ul>${p.tools.map(t=>`<li>${t}</li>`).join('')}</ul></div></a></article>`;
 }
+const directory = `<section class="directory" hidden aria-labelledby="directory-title">
+  <h2 id="directory-title">Try the company search</h2>
+  <p>This demo uses fictional companies and shows two results per page. HirePath defaults to ten.</p>
+  <label for="query">Company name</label>
+  <input id="query" type="search" value="nova" placeholder="All companies" autocomplete="off">
+  <div role="status" aria-atomic="true">
+    <p id="matches"></p>
+    <ul id="companies"></ul>
+  </div>
+  <div class="pager">
+    <button type="button" id="previous">← Previous</button>
+    <button type="button" id="next">Next →</button>
+  </div>
+  <p class="hint">Try “NOVA” or clear the search. Nova Studio has an incomplete profile, so it stays hidden in both cases.</p>
+</section>`;
 function project(p) {
   return page(p.name+' — Amine Kella',`<article class="reading">
-  <a href="./#work">← Selected work</a><p class="mono">${p.year} · ${p.repo?'42 team project':'Team project'}</p>
+  <a href="./#work">← Selected work</a><p class="mono">${p.year} · ${p.repo?'42 team project':p.role}</p>
   <h1>${p.name}</h1><p class="lead">${p.summary}</p>
+  ${p.slug==="hirepath"?directory:""}
   <img alt="" width="840" height="320" ${p.slug==='minishell'?'class="blue-art" ':''}src="assets/${p.slug}.webp">
   <p><strong>Tools</strong> · ${p.tools.join(', ')}</p>
-  ${[['Problem',p.problem],['Contribution',p.contribution],['Constraint',p.constraint],['What I learned',p.learning],[p.repo?'Try it locally':'Image uploads and cleanup',p.evidence]].map(([label,copy])=>`<h2>${label}</h2><p>${copy}</p>`).join('')}
+  ${[['Problem',p.problem],[p.repo?'How we built it':'From onboarding to a public profile',p.contribution],[p.repo?'Constraint':'How search works',p.constraint],[p.repo?'What we learned':'Why we return a total',p.learning],[p.repo?'Try it locally':'Who can edit a profile?',p.evidence]].map(([label,copy])=>`<h2>${label}</h2><p>${copy}</p>`).join('')}
   ${p.slug==='minishell'?'<p><a href="'+repo(p)+'/commit/55b497fda2758cee5fa80c4ac7cba9838d00793b">Review my Linux startup fix</a></p>':''}
   ${p.repo ? `<a class="btn" href="${repo(p)}">View source on GitHub ${icon('arrow')}</a>` : `<a class="btn" href="mailto:${email}?subject=HirePath%20project">Ask about HirePath ${icon('mail')}</a>`}</article>`,p.summary);
 }
@@ -120,7 +136,7 @@ const home = `<section class="intro" aria-labelledby="name"><div class="hero wra
   <p class="eyebrow">Junior software engineer</p>
 </div>
 <h1 id="name">Amine Kella<span>.</span></h1>
-<p class="lead">I build <strong>backend services</strong> with Java and Spring Boot, connect them to React interfaces and write systems software in C and C++.</p>
+<p class="lead">I work on <strong>backend services</strong> with Java and Spring Boot. On HirePath, five of us built a recruitment platform for job seekers and employers.</p>
 <div class="actions"><a class="btn" href="#work">View selected work ${icon('down')}</a><div class="social">${social}</div></div></div>
 <div class="workstation">
 <svg class="sky" aria-hidden="true" viewBox="-120 -100 1440 1000" fill="none">
@@ -175,12 +191,12 @@ const resume = `<article class="reading resume">
 ${cv}
 <h2>Education</h2><p>1337 Coding School (42 Network), Khouribga, Morocco · 2023–present<br>Project-based software engineering program</p>
 <h2>Project experience</h2>
-<h3><a href="hirepath.html">HirePath</a> · Team project · 2026</h3>
-<p>I built company onboarding, profile management and paginated JPQL search with Spring Boot and PostgreSQL. I enforced ownership checks in NestJS, validated image uploads for MinIO and connected React forms to the API.</p>
+<h3><a href="hirepath.html">HirePath</a> · Team of 5 · 2026</h3>
+<p>We built company onboarding and a searchable directory with React, Spring Boot and PostgreSQL. We used JPQL for paginated searches and NestJS to check profile ownership before edits.</p>
 <h3>PrompTrial · 2026</h3><p>I built a Spring Boot and React prototype for blind prompt comparisons and scorecard validation.</p>
 <h3><a href="${github}/Inception">Inception</a> · 2026</h3><p>I containerized NGINX, WordPress and MariaDB with custom images, TLS and persistent volumes.</p>
-<h3><a href="minishell.html">Minishell</a> · Team project · 2025</h3><p>I implemented quote-aware tokenization and expansion of environment variables and exit status in C.</p>
-<h3><a href="irc.html">ft_irc</a> · Team project · 2025</h3><p>I added registration and command dispatch to a nonblocking C++ server using poll().</p>
+<h3><a href="minishell.html">Minishell</a> · Team project · 2025</h3><p>We implemented quote-aware tokenization and expansion of environment variables and exit status in C.</p>
+<h3><a href="irc.html">ft_irc</a> · Team project · 2025</h3><p>We added registration and command dispatch to a nonblocking C++ server using poll().</p>
 <h3><a href="${github}/42-philosophers">Philosophers</a> · 2025</h3><p>I synchronized threads and processes with mutexes and semaphores to detect starvation.</p>
 <h3>C++ modules · 42 coursework</h3><p>I implemented a bounds-checked array template with deep copying and merge-insertion sorting using the STL.</p>
 <h2>Technical skills</h2><p>Java, C, C++, TypeScript, JavaScript, SQL, Spring Boot, Spring Data JPA, REST APIs, PostgreSQL, NestJS, React, Git, GitHub Actions, Maven, Docker and Linux.</p>

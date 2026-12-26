@@ -26,3 +26,14 @@ test('GitHub Pages serves the homepage and CV directly', async()=>{
   const pdf = await readFile('dist/'+download[1]);
   assert.equal(pdf.subarray(0,5).toString(), '%PDF-');
 });
+
+test('HirePath credits the five-person team across the portfolio', async()=>{
+  for (const slug of ['index','hirepath','cv']) {
+    const html = await readFile('dist/'+slug+'.html','utf8');
+    assert.match(html, /Team of 5/);
+  }
+  const project = projects.find(p=>p.slug==='hirepath');
+  for (const copy of Object.values(project)) {
+    if (typeof copy==='string') assert.doesNotMatch(copy,/\bI (built|implemented|added|used|checked)\b/);
+  }
+});
